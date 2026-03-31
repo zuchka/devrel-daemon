@@ -1,0 +1,78 @@
+slack:
+  webhook_url: "${SLACK_WEBHOOK_URL}"
+
+# Path to the state file used for deduplication.
+# Defaults to ./state.json if omitted.
+state_file: "./state.json"
+
+platforms:
+  twitter:
+    # Bearer token from the X Developer Portal.
+    # Prefer using an environment variable rather than a hard-coded value.
+    bearer_token: "${TWITTER_BEARER_TOKEN}"
+    poll_interval: "10m"
+    accounts:
+      # --- Tier 1: High-signal C-suite (rare posts, high impact) ---
+      - handle: "rauchg"
+        user_id: "15540222"         # Guillermo Rauch, Vercel CEO
+      - handle: "eastdakota"
+        user_id: "23275456"         # Matthew Prince, Cloudflare CEO
+      - handle: "biilmann"
+        user_id: "24203304"         # Mathias Biilmann, Netlify CEO
+
+      # --- Tier 2: Active DevRel leaders & influencers ---
+      - handle: "leeerob"
+        user_id: "1896920912647139329"  # Lee Robinson, Vercel VP Product
+      - handle: "jlengstorf"
+        user_id: "15668072"         # Jason Lengstorf
+      - handle: "addyosmani"
+        user_id: "35432643"         # Addy Osmani, Google Chrome
+      - handle: "Rich_Harris"
+        user_id: "19487837"         # Rich Harris, Svelte / Vercel
+      - handle: "FredKSchott"
+        user_id: "1308732128"       # Fred Schott, Astro creator
+      - handle: "cassidoo"
+        user_id: "400286802"        # Cassidy Williams
+      - handle: "kentcdodds"
+        user_id: "389681470"        # Kent C. Dodds
+      - handle: "youyuxi"
+        user_id: "182821975"        # Evan You, Vue.js creator
+      - handle: "theo"
+        user_id: "786375418685165568"  # Theo Browne, t3.gg
+
+      # --- Tier 3: Official company accounts ---
+      - handle: "vercel"
+        user_id: "4686835494"
+      - handle: "netlify"
+        user_id: "2571501973"
+      - handle: "webflow"
+        user_id: "403930194"
+      - handle: "framer"
+        user_id: "1056838028"
+      - handle: "figma"
+        user_id: "3181020308"
+      - handle: "github"
+        user_id: "13334762"
+      - handle: "CloudflareDev"
+        user_id: "300637864"
+
+  linkedin:
+    # LinkedIn personal-profile API requires LinkedIn Partner Program approval.
+    # Until that access is available, use mode: "rss" with a third-party RSS
+    # proxy (e.g. rss.app, fetchrss.com) that exposes the profile's activity
+    # as an RSS 2.0 feed.
+    #
+    # Set mode: "stub" to disable LinkedIn monitoring without errors.
+    mode: "stub"   # "rss" | "stub"
+    poll_interval: "15m"
+    accounts: []
+
+  youtube:
+    # API key from the Google Cloud Console with YouTube Data API v3 enabled.
+    api_key: "${YOUTUBE_API_KEY}"
+    poll_interval: "15m"
+    accounts:
+      - channel_id: "UCVHFbw7woebKtfgADfEN53A"
+        handle: "CloudflareDev"
+      - channel_id: "UCnUYZLuoy1rq1aVMwx4aTzw"
+        handle: "Netlify"
